@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ServiceGuard AI 可验证售后协作工作台">
+  <title>ServiceGuard AI · 售后协作工作台</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+</head>
+<body>
+  <!-- 纯装饰背景，pointer-events 在 CSS 中关闭，不影响操作。 -->
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <!-- 左侧导航与当前模型状态。 -->
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="ServiceGuard AI 首页">
+        <span class="brand-mark">SG</span>
+        <span><strong>ServiceGuard</strong><small>AI OPERATIONS</small></span>
+      </a>
+      <nav class="nav-list" aria-label="工作台导航">
+        <button class="nav-item active" data-view="workbench"><span>01</span>协作工作台</button>
+        <button class="nav-item" data-view="tickets"><span>02</span>售后工单</button>
+        <button class="nav-item" data-view="approvals"><span>03</span>人工审批<b id="approvalBadge">0</b></button>
+        <button class="nav-item" data-view="runs"><span>04</span>运行轨迹</button>
+      </nav>
+      <div class="side-status"><span class="pulse"></span><div><small>当前模型</small><strong>{{ model }}</strong></div></div>
+      <p class="side-note">高风险动作只生成审批请求，Agent 无权自行批准。</p>
+    </aside>
+
+    <!-- 主区的四个 view 由 app.js 切换显示。 -->
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">VERIFIABLE SUPPORT OPERATIONS</p><h1 id="pageTitle">协作工作台</h1></div>
+        <div class="top-actions"><span class="environment-chip"><i></i>本地演示环境</span><button class="refresh-button" id="refreshButton" type="button">刷新数据</button></div>
+      </header>
+
+      <!-- 工作台：提交 Agent 请求并展示结构化结果。 -->
+      <section class="view active" id="view-workbench">
+        <div class="metric-grid" aria-label="系统概览">
+          <article class="metric-card"><span>客户</span><strong id="metricCustomers">—</strong><small>虚构演示数据</small></article>
+          <article class="metric-card"><span>工单</span><strong id="metricTickets">—</strong><small>状态全程审计</small></article>
+          <article class="metric-card warning"><span>待审批</span><strong id="metricApprovals">—</strong><small>必须由人工决定</small></article>
+          <article class="metric-card"><span>Agent 运行</span><strong id="metricRuns">—</strong><small>工具与证据可追踪</small></article>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- 演示访问码换取签名会话；聊天正文不能自行声明顾客身份。 -->
+          <section class="panel agent-panel">
+            <div class="panel-heading"><div><p class="section-index">01 / AGENT CONSOLE</p><h2>发起售后请求</h2></div><span class="live-label">安全策略在线</span></div>
+            <form id="agentForm" class="agent-form">
+              <div class="form-row three">
+                <label>运行模式<select name="mode" id="modeSelect"><option value="smart_hybrid">智能混合 · 推荐</option><option value="rules">规则基线 · 0 模型调用</option><option value="single_agent">单 Agent</option><option value="adaptive_multi_agent">全量多 Agent · 对照</option></select></label>
+                <label>顾客<select name="customer_id" id="customerSelect" required></select></label>
+                <label>演示访问码<input name="access_code" type="password" required autocomplete="current-password" placeholder="本地默认 serviceguard-demo"></label>
+              </div>
+              <label>订单号（可选）<input name="order_id" placeholder="例如 order-001"></label>
+              <label>用户问题<textarea name="message" rows="5" required placeholder="例如：退款多久能到账？"></textarea></label>
+              <div class="form-row options-row">
+                <label class="check"><input type="checkbox" name="customer_confirmed"><span>用户已明确确认操作</span></label>
+                <label class="ticket-input">关联工单（可选）<input name="ticket_id" placeholder="ticket-003"></label>
+              </div>
+              <div class="submit-row"><p id="costNotice">规则模式不会产生模型费用。</p><button class="text-button" id="newConversationButton" type="button">开始新会话</button><button class="primary-button" id="agentSubmit" type="submit">开始处理 <span>→</span></button></div>
+            </form>
+          </section>
+
+          <!-- aria-live 让辅助技术感知异步更新的处理结果。 -->
+          <aside class="panel result-panel" aria-live="polite">
+            <div class="panel-heading compact"><div><p class="section-index">RESULT</p><h2>处理结果</h2></div><span class="status-pill neutral" id="resultStatus">等待请求</span></div>
+            <div class="empty-result" id="emptyResult"><div class="radar"><span></span></div><p>提交请求后，这里会显示回答、路由、证据和 Agent 协作轨迹。</p></div>
+            <div class="result-content hidden" id="resultContent">
+              <div class="routing-card hidden" id="resultRouting"><div><small>智能调度实际路径</small><strong id="resultSelectedMode">—</strong></div><p id="resultRoutingReason"></p><span id="resultRoutingMetrics">—</span></div>
+              <p class="muted-label" id="resultContext">—</p>
+              <div class="decision-strip"><div><small>意图</small><strong id="resultIntent">—</strong></div><div><small>风险</small><strong id="resultRisk">—</strong></div><div><small>处理者</small><strong id="resultSpecialist">—</strong></div></div>
+              <div class="answer-box"><p id="resultAnswer"></p></div>
+              <h3>协作轨迹</h3><ol class="trace-list" id="traceList"></ol>
+              <h3>可验证证据</h3><div class="evidence-list" id="evidenceList"></div>
+              <button class="text-button" id="openCurrentRun" type="button">查看完整运行记录 →</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 工单只读列表。 -->
+      <section class="view" id="view-tickets">
+        <section class="panel full-panel">
+          <div class="panel-heading"><div><p class="section-index">02 / TICKETS</p><h2>售后工单</h2></div><label class="inline-filter">状态筛选<select id="ticketStatusFilter"><option value="">全部状态</option><option value="triaged">已分诊</option><option value="in_progress">处理中</option><option value="waiting_approval">等待审批</option></select></label></div>
+          <div class="table-wrap"><table><thead><tr><th>工单</th><th>顾客 / 订单</th><th>意图</th><th>风险</th><th>状态</th><th>更新时间</th></tr></thead><tbody id="ticketTable"></tbody></table></div>
+        </section>
+      </section>
+
+      <!-- 人在回路审批区：Agent 只能产生待审批记录。 -->
+      <section class="view" id="view-approvals">
+        <div class="approval-header"><div><p class="section-index">03 / HUMAN IN THE LOOP</p><h2>人工审批队列</h2><p>Agent 只能提交建议。批准或拒绝后，系统会同时写入审批记录和审计日志。</p></div><span class="guard-badge">职责分离已启用</span></div>
+        <div class="approval-grid" id="approvalList"></div>
+      </section>
+
+      <!-- 可观测运行列表，点击后显示工具和证据详情。 -->
+      <section class="view" id="view-runs">
+        <section class="panel full-panel">
+          <div class="panel-heading"><div><p class="section-index">04 / OBSERVABILITY</p><h2>Agent 运行轨迹</h2></div><span class="muted-label">Token · 工具 · 证据 · 延迟</span></div>
+          <div class="table-wrap"><table><thead><tr><th>运行 ID</th><th>模式 / 模型</th><th>状态</th><th>Token</th><th>延迟</th><th>创建时间</th></tr></thead><tbody id="runTable"></tbody></table></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- 原生 dialog 用于查看单次运行详情，toast 用于轻量状态提示。 -->
+  <dialog id="runDialog" class="run-dialog"><div class="dialog-heading"><div><p class="section-index">RUN DETAIL</p><h2>完整运行记录</h2></div><button id="closeDialog" aria-label="关闭">×</button></div><div id="runDialogContent"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <!-- Jinja2 把后端配置安全序列化给前端，defer 脚本会在 HTML 解析后执行。 -->
+  <script>window.SERVICEGUARD = {llmEnabled: {{ llm_enabled | tojson }}, defaultMode: {{ default_mode | tojson }}};</script>
+  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "task_count": 9,
+  "trials": 1,
+  "calls_by_mode": {
+    "single_agent": 18,
+    "adaptive_multi_agent": 30
+  },
+  "total_model_calls": 48,
+  "assumptions": {
+    "input_tokens_per_call": 2000,
+    "output_tokens_per_call": 300,
+    "all_input_priced_as_cache_miss": true
+  },
+  "estimated_input_tokens": 96000,
+  "estimated_output_tokens": 14400,
+  "estimated_cost_usd": 0.054288,
+  "pricing": {
+    "checked_on": "2026-07-24",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "input_cache_miss": 0.435,
+    "output": 0.87,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing"
+  }
+}

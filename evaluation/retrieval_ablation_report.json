@@ -1,0 +1,3019 @@
+{
+  "schema_version": "1.0",
+  "model": "BAAI/bge-small-zh",
+  "chunk_size": 600,
+  "chunk_overlap": 120,
+  "question_count": 20,
+  "max_per_source": 1,
+  "comparison": [
+    {
+      "label": "bm25_only",
+      "evaluation_ms": 8.46,
+      "recall@5": 0.8167,
+      "precision@5": 0.31,
+      "hit@5": 1.0,
+      "mrr": 0.6558,
+      "ndcg@5": 0.6451
+    },
+    {
+      "label": "dense_only",
+      "evaluation_ms": 171.28,
+      "recall@5": 0.7917,
+      "precision@5": 0.29,
+      "hit@5": 1.0,
+      "mrr": 0.7642,
+      "ndcg@5": 0.6763
+    },
+    {
+      "label": "dense_bm25_rrf",
+      "evaluation_ms": 186.21,
+      "recall@5": 0.8833,
+      "precision@5": 0.33,
+      "hit@5": 1.0,
+      "mrr": 0.7767,
+      "ndcg@5": 0.733
+    },
+    {
+      "label": "dense_bm25_heading_rrf",
+      "evaluation_ms": 159.2,
+      "recall@5": 0.9,
+      "precision@5": 0.34,
+      "hit@5": 1.0,
+      "mrr": 0.7583,
+      "ndcg@5": 0.7448
+    }
+  ],
+  "reports": {
+    "bm25_only": {
+      "schema_version": "1.0",
+      "strategy": "bm25_rrf",
+      "question_count": 20,
+      "top_k": 5,
+      "summary": {
+        "recall@5": 0.8167,
+        "precision@5": 0.31,
+        "hit@5": 1.0,
+        "mrr": 0.6558,
+        "ndcg@5": 0.6451
+      },
+      "failed_recall_cases": [
+        {
+          "id": "Q004",
+          "question": "滤网多久需要更换一次？分别多少钱？",
+          "expected": [
+            "05_产品使用指南.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "09_Pro_Mini便携系列.md",
+            "11_滤网与耗材详解.md",
+            "17_故障排查指南.md",
+            "16_技术参数对比表.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q007",
+          "question": "空气净化器可以24小时一直开着吗？费电吗？",
+          "expected": [
+            "06_常见问题.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "19_品牌故事与媒体报道.md",
+            "12_APP使用指南.md",
+            "10_AirComfort加湿净化系列.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q009",
+          "question": "Pro X3 和 Pro X3 Max 有什么区别？价格差多少？",
+          "expected": [
+            "00_产品概述.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "11_滤网与耗材详解.md",
+            "18_行业知识与选购指南.md",
+            "15_企业团购方案.md",
+            "00_产品概述.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q010",
+          "question": "家里有宠物，用这个净化器安全吗？需要注意什么？",
+          "expected": [
+            "06_常见问题.md",
+            "14_安全与合规认证.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "16_技术参数对比表.md",
+            "13_智能家居联动.md",
+            "11_滤网与耗材详解.md",
+            "10_AirComfort加湿净化系列.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q016",
+          "question": "Pro Mini 和 Pro X3 有什么区别？适合什么场景？",
+          "expected": [
+            "00_产品概述.md",
+            "09_Pro_Mini便携系列.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "09_Pro_Mini便携系列.md",
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "recall": 0.6667
+        },
+        {
+          "id": "Q017",
+          "question": "AirComfort 和 Pro X3 加一个加湿器相比，哪个方案更好？",
+          "expected": [
+            "10_AirComfort加湿净化系列.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "retrieved": [
+            "10_AirComfort加湿净化系列.md",
+            "00_产品概述.md",
+            "15_企业团购方案.md",
+            "08_Pro_X5旗舰系列.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q019",
+          "question": "空气净化器的 CADR 是什么意思？我家客厅40平米应该选多大 CADR？",
+          "expected": [
+            "18_行业知识与选购指南.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved": [
+            "00_产品概述.md",
+            "19_品牌故事与媒体报道.md",
+            "11_滤网与耗材详解.md",
+            "18_行业知识与选购指南.md",
+            "06_常见问题.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q020",
+          "question": "清风科技这个品牌靠谱吗？有什么认证和获奖？",
+          "expected": [
+            "00_产品概述.md",
+            "14_安全与合规认证.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "19_品牌故事与媒体报道.md",
+            "18_行业知识与选购指南.md",
+            "08_Pro_X5旗舰系列.md",
+            "14_安全与合规认证.md"
+          ],
+          "recall": 0.6667
+        }
+      ],
+      "details": [
+        {
+          "id": "Q001",
+          "question": "Pro X3 的适用面积是多少？噪音大吗？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "16_技术参数对比表.md",
+            "00_产品概述.md",
+            "09_Pro_Mini便携系列.md",
+            "15_企业团购方案.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-013",
+            "16_技术参数对比表.md#chunk-000",
+            "00_产品概述.md#chunk-001",
+            "09_Pro_Mini便携系列.md#chunk-000",
+            "15_企业团购方案.md#chunk-002"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6934
+          }
+        },
+        {
+          "id": "Q002",
+          "question": "怎么退货？需要什么条件？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "10_AirComfort加湿净化系列.md",
+            "11_滤网与耗材详解.md",
+            "15_企业团购方案.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-008",
+            "03_退换货政策.md#chunk-012",
+            "10_AirComfort加湿净化系列.md#chunk-006",
+            "11_滤网与耗材详解.md#chunk-003",
+            "15_企业团购方案.md#chunk-009"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q003",
+          "question": "退货运费由谁承担？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "15_企业团购方案.md",
+            "07_会员权益.md",
+            "04_售后服务.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-009",
+            "03_退换货政策.md#chunk-004",
+            "15_企业团购方案.md#chunk-001",
+            "07_会员权益.md#chunk-007",
+            "04_售后服务.md#chunk-004"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q004",
+          "question": "滤网多久需要更换一次？分别多少钱？",
+          "relevant_docs": [
+            "05_产品使用指南.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "09_Pro_Mini便携系列.md",
+            "11_滤网与耗材详解.md",
+            "17_故障排查指南.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-002",
+            "09_Pro_Mini便携系列.md#chunk-004",
+            "11_滤网与耗材详解.md#chunk-003",
+            "17_故障排查指南.md#chunk-000",
+            "16_技术参数对比表.md#chunk-003"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.3333,
+            "ndcg@5": 0.3066
+          }
+        },
+        {
+          "id": "Q005",
+          "question": "WiFi 连不上怎么办？APP显示离线？",
+          "relevant_docs": [
+            "05_产品使用指南.md",
+            "06_常见问题.md",
+            "17_故障排查指南.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "17_故障排查指南.md",
+            "06_常见问题.md",
+            "14_安全与合规认证.md",
+            "05_产品使用指南.md",
+            "03_退换货政策.md"
+          ],
+          "retrieved_chunks": [
+            "17_故障排查指南.md#chunk-001",
+            "06_常见问题.md#chunk-005",
+            "14_安全与合规认证.md#chunk-011",
+            "05_产品使用指南.md#chunk-001",
+            "03_退换货政策.md#chunk-009"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9675
+          }
+        },
+        {
+          "id": "Q006",
+          "question": "Pro X5 Ultra 有哪些 Pro X3 没有的功能？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "08_Pro_X5旗舰系列.md",
+            "15_企业团购方案.md",
+            "00_产品概述.md",
+            "11_滤网与耗材详解.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved_chunks": [
+            "08_Pro_X5旗舰系列.md#chunk-009",
+            "15_企业团购方案.md#chunk-002",
+            "00_产品概述.md#chunk-008",
+            "11_滤网与耗材详解.md#chunk-006",
+            "16_技术参数对比表.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9197
+          }
+        },
+        {
+          "id": "Q007",
+          "question": "空气净化器可以24小时一直开着吗？费电吗？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "19_品牌故事与媒体报道.md",
+            "12_APP使用指南.md",
+            "10_AirComfort加湿净化系列.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-001",
+            "00_产品概述.md#chunk-000",
+            "19_品牌故事与媒体报道.md#chunk-006",
+            "12_APP使用指南.md#chunk-003",
+            "10_AirComfort加湿净化系列.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6131
+          }
+        },
+        {
+          "id": "Q008",
+          "question": "退款到账需要多长时间？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "05_产品使用指南.md",
+            "01_购买与支付.md",
+            "12_APP使用指南.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-010",
+            "03_退换货政策.md#chunk-008",
+            "05_产品使用指南.md#chunk-014",
+            "01_购买与支付.md#chunk-004",
+            "12_APP使用指南.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q009",
+          "question": "Pro X3 和 Pro X3 Max 有什么区别？价格差多少？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "11_滤网与耗材详解.md",
+            "18_行业知识与选购指南.md",
+            "15_企业团购方案.md",
+            "00_产品概述.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-013",
+            "11_滤网与耗材详解.md#chunk-006",
+            "18_行业知识与选购指南.md#chunk-008",
+            "15_企业团购方案.md#chunk-002",
+            "00_产品概述.md#chunk-008"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.2,
+            "ndcg@5": 0.2372
+          }
+        },
+        {
+          "id": "Q010",
+          "question": "家里有宠物，用这个净化器安全吗？需要注意什么？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "14_安全与合规认证.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "16_技术参数对比表.md",
+            "13_智能家居联动.md",
+            "11_滤网与耗材详解.md",
+            "10_AirComfort加湿净化系列.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-004",
+            "16_技术参数对比表.md#chunk-003",
+            "13_智能家居联动.md#chunk-008",
+            "11_滤网与耗材详解.md#chunk-003",
+            "10_AirComfort加湿净化系列.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6131
+          }
+        },
+        {
+          "id": "Q011",
+          "question": "商品买完后降价了怎么办？",
+          "relevant_docs": [
+            "01_购买与支付.md",
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "01_购买与支付.md",
+            "02_物流与配送.md",
+            "07_会员权益.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-011",
+            "03_退换货政策.md#chunk-009",
+            "01_购买与支付.md#chunk-004",
+            "02_物流与配送.md#chunk-006",
+            "07_会员权益.md#chunk-005"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6934
+          }
+        },
+        {
+          "id": "Q012",
+          "question": "滤网能用第三方的吗？为什么？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "12_APP使用指南.md",
+            "11_滤网与耗材详解.md",
+            "10_AirComfort加湿净化系列.md",
+            "15_企业团购方案.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-003",
+            "12_APP使用指南.md#chunk-003",
+            "11_滤网与耗材详解.md#chunk-003",
+            "10_AirComfort加湿净化系列.md#chunk-005",
+            "15_企业团购方案.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9197
+          }
+        },
+        {
+          "id": "Q013",
+          "question": "Pro X3 的核心优势有哪些？请综合说明。",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "question_type": "summary",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "06_常见问题.md",
+            "19_品牌故事与媒体报道.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved_chunks": [
+            "00_产品概述.md#chunk-001",
+            "18_行业知识与选购指南.md#chunk-004",
+            "06_常见问题.md#chunk-013",
+            "19_品牌故事与媒体报道.md#chunk-002",
+            "11_滤网与耗材详解.md#chunk-005"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9675
+          }
+        },
+        {
+          "id": "Q014",
+          "question": "新买的净化器第一次使用需要注意什么？",
+          "relevant_docs": [
+            "05_产品使用指南.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "13_智能家居联动.md",
+            "19_品牌故事与媒体报道.md",
+            "05_产品使用指南.md",
+            "12_APP使用指南.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved_chunks": [
+            "13_智能家居联动.md#chunk-008",
+            "19_品牌故事与媒体报道.md#chunk-002",
+            "05_产品使用指南.md#chunk-006",
+            "12_APP使用指南.md#chunk-006",
+            "11_滤网与耗材详解.md#chunk-003"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.3333,
+            "ndcg@5": 0.5
+          }
+        },
+        {
+          "id": "Q015",
+          "question": "一次性买了5台用于公司，想退货怎么办？",
+          "relevant_docs": [
+            "03_退换货政策.md",
+            "15_企业团购方案.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "15_企业团购方案.md",
+            "04_售后服务.md",
+            "01_购买与支付.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-012",
+            "03_退换货政策.md#chunk-012",
+            "15_企业团购方案.md#chunk-003",
+            "04_售后服务.md#chunk-006",
+            "01_购买与支付.md#chunk-004"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6934
+          }
+        },
+        {
+          "id": "Q016",
+          "question": "Pro Mini 和 Pro X3 有什么区别？适合什么场景？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "09_Pro_Mini便携系列.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "09_Pro_Mini便携系列.md",
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-013",
+            "09_Pro_Mini便携系列.md#chunk-002",
+            "00_产品概述.md#chunk-008",
+            "18_行业知识与选购指南.md#chunk-008",
+            "11_滤网与耗材详解.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 0.6667,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.5307
+          }
+        },
+        {
+          "id": "Q017",
+          "question": "AirComfort 和 Pro X3 加一个加湿器相比，哪个方案更好？",
+          "relevant_docs": [
+            "10_AirComfort加湿净化系列.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "10_AirComfort加湿净化系列.md",
+            "00_产品概述.md",
+            "15_企业团购方案.md",
+            "08_Pro_X5旗舰系列.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved_chunks": [
+            "10_AirComfort加湿净化系列.md#chunk-000",
+            "00_产品概述.md#chunk-001",
+            "15_企业团购方案.md#chunk-002",
+            "08_Pro_X5旗舰系列.md#chunk-009",
+            "11_滤网与耗材详解.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6131
+          }
+        },
+        {
+          "id": "Q018",
+          "question": "我是金卡会员，滤网能打几折？延保多少钱？",
+          "relevant_docs": [
+            "07_会员权益.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "07_会员权益.md",
+            "01_购买与支付.md",
+            "04_售后服务.md",
+            "06_常见问题.md",
+            "15_企业团购方案.md"
+          ],
+          "retrieved_chunks": [
+            "07_会员权益.md#chunk-003",
+            "01_购买与支付.md#chunk-005",
+            "04_售后服务.md#chunk-006",
+            "06_常见问题.md#chunk-003",
+            "15_企业团购方案.md#chunk-001"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        {
+          "id": "Q019",
+          "question": "空气净化器的 CADR 是什么意思？我家客厅40平米应该选多大 CADR？",
+          "relevant_docs": [
+            "18_行业知识与选购指南.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "00_产品概述.md",
+            "19_品牌故事与媒体报道.md",
+            "11_滤网与耗材详解.md",
+            "18_行业知识与选购指南.md",
+            "06_常见问题.md"
+          ],
+          "retrieved_chunks": [
+            "00_产品概述.md#chunk-008",
+            "19_品牌故事与媒体报道.md#chunk-002",
+            "11_滤网与耗材详解.md#chunk-003",
+            "18_行业知识与选购指南.md#chunk-008",
+            "06_常见问题.md#chunk-013"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.2641
+          }
+        },
+        {
+          "id": "Q020",
+          "question": "清风科技这个品牌靠谱吗？有什么认证和获奖？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "14_安全与合规认证.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "question_type": "summary",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "19_品牌故事与媒体报道.md",
+            "18_行业知识与选购指南.md",
+            "08_Pro_X5旗舰系列.md",
+            "14_安全与合规认证.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-013",
+            "19_品牌故事与媒体报道.md#chunk-000",
+            "18_行业知识与选购指南.md#chunk-007",
+            "08_Pro_X5旗舰系列.md#chunk-008",
+            "14_安全与合规认证.md#chunk-007"
+          ],
+          "metrics": {
+            "recall@5": 0.6667,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.4776
+          }
+        }
+      ]
+    },
+    "dense_only": {
+      "schema_version": "1.0",
+      "strategy": "dense_rrf",
+      "question_count": 20,
+      "top_k": 5,
+      "summary": {
+        "recall@5": 0.7917,
+        "precision@5": 0.29,
+        "hit@5": 1.0,
+        "mrr": 0.7642,
+        "ndcg@5": 0.6763
+      },
+      "failed_recall_cases": [
+        {
+          "id": "Q004",
+          "question": "滤网多久需要更换一次？分别多少钱？",
+          "expected": [
+            "05_产品使用指南.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "11_滤网与耗材详解.md",
+            "07_会员权益.md",
+            "12_APP使用指南.md",
+            "04_售后服务.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q005",
+          "question": "WiFi 连不上怎么办？APP显示离线？",
+          "expected": [
+            "05_产品使用指南.md",
+            "06_常见问题.md",
+            "17_故障排查指南.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "12_APP使用指南.md",
+            "05_产品使用指南.md",
+            "13_智能家居联动.md",
+            "14_安全与合规认证.md"
+          ],
+          "recall": 0.6667
+        },
+        {
+          "id": "Q006",
+          "question": "Pro X5 Ultra 有哪些 Pro X3 没有的功能？",
+          "expected": [
+            "00_产品概述.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "retrieved": [
+            "08_Pro_X5旗舰系列.md",
+            "12_APP使用指南.md",
+            "14_安全与合规认证.md",
+            "02_物流与配送.md",
+            "05_产品使用指南.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q007",
+          "question": "空气净化器可以24小时一直开着吗？费电吗？",
+          "expected": [
+            "06_常见问题.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "05_产品使用指南.md",
+            "11_滤网与耗材详解.md",
+            "14_安全与合规认证.md",
+            "04_售后服务.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q010",
+          "question": "家里有宠物，用这个净化器安全吗？需要注意什么？",
+          "expected": [
+            "06_常见问题.md",
+            "14_安全与合规认证.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "13_智能家居联动.md",
+            "05_产品使用指南.md",
+            "10_AirComfort加湿净化系列.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q013",
+          "question": "Pro X3 的核心优势有哪些？请综合说明。",
+          "expected": [
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "retrieved": [
+            "19_品牌故事与媒体报道.md",
+            "00_产品概述.md",
+            "08_Pro_X5旗舰系列.md",
+            "06_常见问题.md",
+            "16_技术参数对比表.md"
+          ],
+          "recall": 0.6667
+        },
+        {
+          "id": "Q016",
+          "question": "Pro Mini 和 Pro X3 有什么区别？适合什么场景？",
+          "expected": [
+            "00_产品概述.md",
+            "09_Pro_Mini便携系列.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved": [
+            "09_Pro_Mini便携系列.md",
+            "08_Pro_X5旗舰系列.md",
+            "06_常见问题.md",
+            "19_品牌故事与媒体报道.md",
+            "16_技术参数对比表.md"
+          ],
+          "recall": 0.6667
+        },
+        {
+          "id": "Q017",
+          "question": "AirComfort 和 Pro X3 加一个加湿器相比，哪个方案更好？",
+          "expected": [
+            "10_AirComfort加湿净化系列.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "retrieved": [
+            "10_AirComfort加湿净化系列.md",
+            "19_品牌故事与媒体报道.md",
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q020",
+          "question": "清风科技这个品牌靠谱吗？有什么认证和获奖？",
+          "expected": [
+            "00_产品概述.md",
+            "14_安全与合规认证.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "retrieved": [
+            "07_会员权益.md",
+            "04_售后服务.md",
+            "01_购买与支付.md",
+            "03_退换货政策.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "recall": 0.3333
+        }
+      ],
+      "details": [
+        {
+          "id": "Q001",
+          "question": "Pro X3 的适用面积是多少？噪音大吗？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "16_技术参数对比表.md",
+            "00_产品概述.md",
+            "06_常见问题.md",
+            "08_Pro_X5旗舰系列.md",
+            "09_Pro_Mini便携系列.md"
+          ],
+          "retrieved_chunks": [
+            "16_技术参数对比表.md#chunk-003",
+            "00_产品概述.md#chunk-008",
+            "06_常见问题.md#chunk-013",
+            "08_Pro_X5旗舰系列.md#chunk-000",
+            "09_Pro_Mini便携系列.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        {
+          "id": "Q002",
+          "question": "怎么退货？需要什么条件？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "15_企业团购方案.md",
+            "02_物流与配送.md",
+            "01_购买与支付.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-008",
+            "03_退换货政策.md#chunk-004",
+            "15_企业团购方案.md#chunk-009",
+            "02_物流与配送.md#chunk-006",
+            "01_购买与支付.md#chunk-008"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q003",
+          "question": "退货运费由谁承担？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "02_物流与配送.md",
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "15_企业团购方案.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved_chunks": [
+            "02_物流与配送.md#chunk-006",
+            "06_常见问题.md#chunk-009",
+            "03_退换货政策.md#chunk-004",
+            "15_企业团购方案.md#chunk-009",
+            "11_滤网与耗材详解.md#chunk-008"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.3333,
+            "ndcg@5": 0.5
+          }
+        },
+        {
+          "id": "Q004",
+          "question": "滤网多久需要更换一次？分别多少钱？",
+          "relevant_docs": [
+            "05_产品使用指南.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "11_滤网与耗材详解.md",
+            "07_会员权益.md",
+            "12_APP使用指南.md",
+            "04_售后服务.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-002",
+            "11_滤网与耗材详解.md#chunk-009",
+            "07_会员权益.md#chunk-007",
+            "12_APP使用指南.md#chunk-004",
+            "04_售后服务.md#chunk-001"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.3869
+          }
+        },
+        {
+          "id": "Q005",
+          "question": "WiFi 连不上怎么办？APP显示离线？",
+          "relevant_docs": [
+            "05_产品使用指南.md",
+            "06_常见问题.md",
+            "17_故障排查指南.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "12_APP使用指南.md",
+            "05_产品使用指南.md",
+            "13_智能家居联动.md",
+            "14_安全与合规认证.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-005",
+            "12_APP使用指南.md#chunk-007",
+            "05_产品使用指南.md#chunk-002",
+            "13_智能家居联动.md#chunk-010",
+            "14_安全与合规认证.md#chunk-011"
+          ],
+          "metrics": {
+            "recall@5": 0.6667,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.7039
+          }
+        },
+        {
+          "id": "Q006",
+          "question": "Pro X5 Ultra 有哪些 Pro X3 没有的功能？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "08_Pro_X5旗舰系列.md",
+            "12_APP使用指南.md",
+            "14_安全与合规认证.md",
+            "02_物流与配送.md",
+            "05_产品使用指南.md"
+          ],
+          "retrieved_chunks": [
+            "08_Pro_X5旗舰系列.md#chunk-005",
+            "12_APP使用指南.md#chunk-002",
+            "14_安全与合规认证.md#chunk-011",
+            "02_物流与配送.md#chunk-000",
+            "05_产品使用指南.md#chunk-014"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6131
+          }
+        },
+        {
+          "id": "Q007",
+          "question": "空气净化器可以24小时一直开着吗？费电吗？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "05_产品使用指南.md",
+            "11_滤网与耗材详解.md",
+            "14_安全与合规认证.md",
+            "04_售后服务.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-001",
+            "05_产品使用指南.md#chunk-008",
+            "11_滤网与耗材详解.md#chunk-011",
+            "14_安全与合规认证.md#chunk-000",
+            "04_售后服务.md#chunk-005"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6131
+          }
+        },
+        {
+          "id": "Q008",
+          "question": "退款到账需要多长时间？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "07_会员权益.md",
+            "15_企业团购方案.md",
+            "02_物流与配送.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-010",
+            "03_退换货政策.md#chunk-004",
+            "07_会员权益.md#chunk-006",
+            "15_企业团购方案.md#chunk-009",
+            "02_物流与配送.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q009",
+          "question": "Pro X3 和 Pro X3 Max 有什么区别？价格差多少？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "08_Pro_X5旗舰系列.md",
+            "09_Pro_Mini便携系列.md",
+            "16_技术参数对比表.md",
+            "00_产品概述.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-013",
+            "08_Pro_X5旗舰系列.md#chunk-003",
+            "09_Pro_Mini便携系列.md#chunk-007",
+            "16_技术参数对比表.md#chunk-000",
+            "00_产品概述.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.5013
+          }
+        },
+        {
+          "id": "Q010",
+          "question": "家里有宠物，用这个净化器安全吗？需要注意什么？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "14_安全与合规认证.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "13_智能家居联动.md",
+            "05_产品使用指南.md",
+            "10_AirComfort加湿净化系列.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-004",
+            "13_智能家居联动.md#chunk-008",
+            "05_产品使用指南.md#chunk-007",
+            "10_AirComfort加湿净化系列.md#chunk-007",
+            "19_品牌故事与媒体报道.md#chunk-005"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6131
+          }
+        },
+        {
+          "id": "Q011",
+          "question": "商品买完后降价了怎么办？",
+          "relevant_docs": [
+            "01_购买与支付.md",
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "03_退换货政策.md",
+            "06_常见问题.md",
+            "01_购买与支付.md",
+            "02_物流与配送.md",
+            "07_会员权益.md"
+          ],
+          "retrieved_chunks": [
+            "03_退换货政策.md#chunk-009",
+            "06_常见问题.md#chunk-011",
+            "01_购买与支付.md#chunk-004",
+            "02_物流与配送.md#chunk-006",
+            "07_会员权益.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9197
+          }
+        },
+        {
+          "id": "Q012",
+          "question": "滤网能用第三方的吗？为什么？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "11_滤网与耗材详解.md",
+            "12_APP使用指南.md",
+            "05_产品使用指南.md",
+            "04_售后服务.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-003",
+            "11_滤网与耗材详解.md#chunk-000",
+            "12_APP使用指南.md#chunk-004",
+            "05_产品使用指南.md#chunk-007",
+            "04_售后服务.md#chunk-001"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        {
+          "id": "Q013",
+          "question": "Pro X3 的核心优势有哪些？请综合说明。",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "question_type": "summary",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "19_品牌故事与媒体报道.md",
+            "00_产品概述.md",
+            "08_Pro_X5旗舰系列.md",
+            "06_常见问题.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved_chunks": [
+            "19_品牌故事与媒体报道.md#chunk-001",
+            "00_产品概述.md#chunk-000",
+            "08_Pro_X5旗舰系列.md#chunk-002",
+            "06_常见问题.md#chunk-013",
+            "16_技术参数对比表.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 0.6667,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.7654
+          }
+        },
+        {
+          "id": "Q014",
+          "question": "新买的净化器第一次使用需要注意什么？",
+          "relevant_docs": [
+            "05_产品使用指南.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "19_品牌故事与媒体报道.md",
+            "05_产品使用指南.md",
+            "01_购买与支付.md",
+            "10_AirComfort加湿净化系列.md",
+            "12_APP使用指南.md"
+          ],
+          "retrieved_chunks": [
+            "19_品牌故事与媒体报道.md#chunk-005",
+            "05_产品使用指南.md#chunk-006",
+            "01_购买与支付.md#chunk-007",
+            "10_AirComfort加湿净化系列.md#chunk-000",
+            "12_APP使用指南.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q015",
+          "question": "一次性买了5台用于公司，想退货怎么办？",
+          "relevant_docs": [
+            "03_退换货政策.md",
+            "15_企业团购方案.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "15_企业团购方案.md",
+            "03_退换货政策.md",
+            "02_物流与配送.md",
+            "04_售后服务.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-012",
+            "15_企业团购方案.md#chunk-009",
+            "03_退换货政策.md#chunk-010",
+            "02_物流与配送.md#chunk-006",
+            "04_售后服务.md#chunk-008"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6934
+          }
+        },
+        {
+          "id": "Q016",
+          "question": "Pro Mini 和 Pro X3 有什么区别？适合什么场景？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "09_Pro_Mini便携系列.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "09_Pro_Mini便携系列.md",
+            "08_Pro_X5旗舰系列.md",
+            "06_常见问题.md",
+            "19_品牌故事与媒体报道.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved_chunks": [
+            "09_Pro_Mini便携系列.md#chunk-007",
+            "08_Pro_X5旗舰系列.md#chunk-002",
+            "06_常见问题.md#chunk-013",
+            "19_品牌故事与媒体报道.md#chunk-001",
+            "16_技术参数对比表.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 0.6667,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6508
+          }
+        },
+        {
+          "id": "Q017",
+          "question": "AirComfort 和 Pro X3 加一个加湿器相比，哪个方案更好？",
+          "relevant_docs": [
+            "10_AirComfort加湿净化系列.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "10_AirComfort加湿净化系列.md",
+            "19_品牌故事与媒体报道.md",
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "retrieved_chunks": [
+            "10_AirComfort加湿净化系列.md#chunk-000",
+            "19_品牌故事与媒体报道.md#chunk-004",
+            "06_常见问题.md#chunk-013",
+            "00_产品概述.md#chunk-008",
+            "08_Pro_X5旗舰系列.md#chunk-007"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6131
+          }
+        },
+        {
+          "id": "Q018",
+          "question": "我是金卡会员，滤网能打几折？延保多少钱？",
+          "relevant_docs": [
+            "07_会员权益.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "07_会员权益.md",
+            "01_购买与支付.md",
+            "12_APP使用指南.md",
+            "04_售后服务.md",
+            "15_企业团购方案.md"
+          ],
+          "retrieved_chunks": [
+            "07_会员权益.md#chunk-008",
+            "01_购买与支付.md#chunk-006",
+            "12_APP使用指南.md#chunk-004",
+            "04_售后服务.md#chunk-001",
+            "15_企业团购方案.md#chunk-007"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        {
+          "id": "Q019",
+          "question": "空气净化器的 CADR 是什么意思？我家客厅40平米应该选多大 CADR？",
+          "relevant_docs": [
+            "18_行业知识与选购指南.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "16_技术参数对比表.md",
+            "19_品牌故事与媒体报道.md",
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "03_退换货政策.md"
+          ],
+          "retrieved_chunks": [
+            "16_技术参数对比表.md#chunk-003",
+            "19_品牌故事与媒体报道.md#chunk-004",
+            "00_产品概述.md#chunk-008",
+            "18_行业知识与选购指南.md#chunk-002",
+            "03_退换货政策.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.8772
+          }
+        },
+        {
+          "id": "Q020",
+          "question": "清风科技这个品牌靠谱吗？有什么认证和获奖？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "14_安全与合规认证.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "question_type": "summary",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "07_会员权益.md",
+            "04_售后服务.md",
+            "01_购买与支付.md",
+            "03_退换货政策.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "retrieved_chunks": [
+            "07_会员权益.md#chunk-001",
+            "04_售后服务.md#chunk-008",
+            "01_购买与支付.md#chunk-001",
+            "03_退换货政策.md#chunk-011",
+            "19_品牌故事与媒体报道.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 0.3333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.2,
+            "ndcg@5": 0.1815
+          }
+        }
+      ]
+    },
+    "dense_bm25_rrf": {
+      "schema_version": "1.0",
+      "strategy": "dense_bm25_rrf",
+      "question_count": 20,
+      "top_k": 5,
+      "summary": {
+        "recall@5": 0.8833,
+        "precision@5": 0.33,
+        "hit@5": 1.0,
+        "mrr": 0.7767,
+        "ndcg@5": 0.733
+      },
+      "failed_recall_cases": [
+        {
+          "id": "Q004",
+          "question": "滤网多久需要更换一次？分别多少钱？",
+          "expected": [
+            "05_产品使用指南.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "12_APP使用指南.md",
+            "04_售后服务.md",
+            "15_企业团购方案.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q013",
+          "question": "Pro X3 的核心优势有哪些？请综合说明。",
+          "expected": [
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "retrieved": [
+            "00_产品概述.md",
+            "06_常见问题.md",
+            "19_品牌故事与媒体报道.md",
+            "08_Pro_X5旗舰系列.md",
+            "16_技术参数对比表.md"
+          ],
+          "recall": 0.6667
+        },
+        {
+          "id": "Q016",
+          "question": "Pro Mini 和 Pro X3 有什么区别？适合什么场景？",
+          "expected": [
+            "00_产品概述.md",
+            "09_Pro_Mini便携系列.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved": [
+            "09_Pro_Mini便携系列.md",
+            "06_常见问题.md",
+            "08_Pro_X5旗舰系列.md",
+            "16_技术参数对比表.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "recall": 0.6667
+        },
+        {
+          "id": "Q017",
+          "question": "AirComfort 和 Pro X3 加一个加湿器相比，哪个方案更好？",
+          "expected": [
+            "10_AirComfort加湿净化系列.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "retrieved": [
+            "10_AirComfort加湿净化系列.md",
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "15_企业团购方案.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q020",
+          "question": "清风科技这个品牌靠谱吗？有什么认证和获奖？",
+          "expected": [
+            "00_产品概述.md",
+            "14_安全与合规认证.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "retrieved": [
+            "19_品牌故事与媒体报道.md",
+            "01_购买与支付.md",
+            "07_会员权益.md",
+            "06_常见问题.md",
+            "04_售后服务.md"
+          ],
+          "recall": 0.3333
+        }
+      ],
+      "details": [
+        {
+          "id": "Q001",
+          "question": "Pro X3 的适用面积是多少？噪音大吗？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "16_技术参数对比表.md",
+            "09_Pro_Mini便携系列.md",
+            "00_产品概述.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-013",
+            "16_技术参数对比表.md#chunk-003",
+            "09_Pro_Mini便携系列.md#chunk-000",
+            "00_产品概述.md#chunk-001",
+            "08_Pro_X5旗舰系列.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6509
+          }
+        },
+        {
+          "id": "Q002",
+          "question": "怎么退货？需要什么条件？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "15_企业团购方案.md",
+            "10_AirComfort加湿净化系列.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-008",
+            "03_退换货政策.md#chunk-012",
+            "15_企业团购方案.md#chunk-009",
+            "10_AirComfort加湿净化系列.md#chunk-006",
+            "11_滤网与耗材详解.md#chunk-003"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q003",
+          "question": "退货运费由谁承担？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "02_物流与配送.md",
+            "15_企业团购方案.md",
+            "07_会员权益.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-009",
+            "03_退换货政策.md#chunk-004",
+            "02_物流与配送.md#chunk-006",
+            "15_企业团购方案.md#chunk-009",
+            "07_会员权益.md#chunk-007"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q004",
+          "question": "滤网多久需要更换一次？分别多少钱？",
+          "relevant_docs": [
+            "05_产品使用指南.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "12_APP使用指南.md",
+            "04_售后服务.md",
+            "15_企业团购方案.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-002",
+            "12_APP使用指南.md#chunk-004",
+            "04_售后服务.md#chunk-007",
+            "15_企业团购方案.md#chunk-007",
+            "11_滤网与耗材详解.md#chunk-008"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.2,
+            "ndcg@5": 0.2372
+          }
+        },
+        {
+          "id": "Q005",
+          "question": "WiFi 连不上怎么办？APP显示离线？",
+          "relevant_docs": [
+            "05_产品使用指南.md",
+            "06_常见问题.md",
+            "17_故障排查指南.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "05_产品使用指南.md",
+            "12_APP使用指南.md",
+            "17_故障排查指南.md",
+            "14_安全与合规认证.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-005",
+            "05_产品使用指南.md#chunk-001",
+            "12_APP使用指南.md#chunk-007",
+            "17_故障排查指南.md#chunk-001",
+            "14_安全与合规认证.md#chunk-011"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9675
+          }
+        },
+        {
+          "id": "Q006",
+          "question": "Pro X5 Ultra 有哪些 Pro X3 没有的功能？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "08_Pro_X5旗舰系列.md",
+            "12_APP使用指南.md",
+            "19_品牌故事与媒体报道.md",
+            "15_企业团购方案.md",
+            "00_产品概述.md"
+          ],
+          "retrieved_chunks": [
+            "08_Pro_X5旗舰系列.md#chunk-005",
+            "12_APP使用指南.md#chunk-002",
+            "19_品牌故事与媒体报道.md#chunk-001",
+            "15_企业团购方案.md#chunk-002",
+            "00_产品概述.md#chunk-008"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.8503
+          }
+        },
+        {
+          "id": "Q007",
+          "question": "空气净化器可以24小时一直开着吗？费电吗？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "10_AirComfort加湿净化系列.md",
+            "12_APP使用指南.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-001",
+            "00_产品概述.md#chunk-007",
+            "10_AirComfort加湿净化系列.md#chunk-000",
+            "12_APP使用指南.md#chunk-003",
+            "18_行业知识与选购指南.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.8503
+          }
+        },
+        {
+          "id": "Q008",
+          "question": "退款到账需要多长时间？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "04_售后服务.md",
+            "01_购买与支付.md",
+            "02_物流与配送.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-010",
+            "03_退换货政策.md#chunk-004",
+            "04_售后服务.md#chunk-005",
+            "01_购买与支付.md#chunk-004",
+            "02_物流与配送.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q009",
+          "question": "Pro X3 和 Pro X3 Max 有什么区别？价格差多少？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "16_技术参数对比表.md",
+            "08_Pro_X5旗舰系列.md",
+            "00_产品概述.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-013",
+            "16_技术参数对比表.md#chunk-000",
+            "08_Pro_X5旗舰系列.md#chunk-001",
+            "00_产品概述.md#chunk-005",
+            "11_滤网与耗材详解.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6509
+          }
+        },
+        {
+          "id": "Q010",
+          "question": "家里有宠物，用这个净化器安全吗？需要注意什么？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "14_安全与合规认证.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "13_智能家居联动.md",
+            "14_安全与合规认证.md",
+            "05_产品使用指南.md",
+            "00_产品概述.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-004",
+            "13_智能家居联动.md#chunk-008",
+            "14_安全与合规认证.md#chunk-000",
+            "05_产品使用指南.md#chunk-010",
+            "00_产品概述.md#chunk-005"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9197
+          }
+        },
+        {
+          "id": "Q011",
+          "question": "商品买完后降价了怎么办？",
+          "relevant_docs": [
+            "01_购买与支付.md",
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "03_退换货政策.md",
+            "06_常见问题.md",
+            "01_购买与支付.md",
+            "02_物流与配送.md",
+            "07_会员权益.md"
+          ],
+          "retrieved_chunks": [
+            "03_退换货政策.md#chunk-009",
+            "06_常见问题.md#chunk-011",
+            "01_购买与支付.md#chunk-004",
+            "02_物流与配送.md#chunk-006",
+            "07_会员权益.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9197
+          }
+        },
+        {
+          "id": "Q012",
+          "question": "滤网能用第三方的吗？为什么？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "11_滤网与耗材详解.md",
+            "05_产品使用指南.md",
+            "12_APP使用指南.md",
+            "10_AirComfort加湿净化系列.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-003",
+            "11_滤网与耗材详解.md#chunk-000",
+            "05_产品使用指南.md#chunk-010",
+            "12_APP使用指南.md#chunk-003",
+            "10_AirComfort加湿净化系列.md#chunk-005"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        {
+          "id": "Q013",
+          "question": "Pro X3 的核心优势有哪些？请综合说明。",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "question_type": "summary",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "00_产品概述.md",
+            "06_常见问题.md",
+            "19_品牌故事与媒体报道.md",
+            "08_Pro_X5旗舰系列.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved_chunks": [
+            "00_产品概述.md#chunk-001",
+            "06_常见问题.md#chunk-013",
+            "19_品牌故事与媒体报道.md#chunk-004",
+            "08_Pro_X5旗舰系列.md#chunk-001",
+            "16_技术参数对比表.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 0.6667,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.7039
+          }
+        },
+        {
+          "id": "Q014",
+          "question": "新买的净化器第一次使用需要注意什么？",
+          "relevant_docs": [
+            "05_产品使用指南.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "05_产品使用指南.md",
+            "12_APP使用指南.md",
+            "13_智能家居联动.md",
+            "10_AirComfort加湿净化系列.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "retrieved_chunks": [
+            "05_产品使用指南.md#chunk-006",
+            "12_APP使用指南.md#chunk-006",
+            "13_智能家居联动.md#chunk-008",
+            "10_AirComfort加湿净化系列.md#chunk-000",
+            "18_行业知识与选购指南.md#chunk-003"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        {
+          "id": "Q015",
+          "question": "一次性买了5台用于公司，想退货怎么办？",
+          "relevant_docs": [
+            "03_退换货政策.md",
+            "15_企业团购方案.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "15_企业团购方案.md",
+            "02_物流与配送.md",
+            "04_售后服务.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-012",
+            "03_退换货政策.md#chunk-012",
+            "15_企业团购方案.md#chunk-009",
+            "02_物流与配送.md#chunk-006",
+            "04_售后服务.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6934
+          }
+        },
+        {
+          "id": "Q016",
+          "question": "Pro Mini 和 Pro X3 有什么区别？适合什么场景？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "09_Pro_Mini便携系列.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "09_Pro_Mini便携系列.md",
+            "06_常见问题.md",
+            "08_Pro_X5旗舰系列.md",
+            "16_技术参数对比表.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "retrieved_chunks": [
+            "09_Pro_Mini便携系列.md#chunk-002",
+            "06_常见问题.md#chunk-013",
+            "08_Pro_X5旗舰系列.md#chunk-002",
+            "16_技术参数对比表.md#chunk-000",
+            "19_品牌故事与媒体报道.md#chunk-001"
+          ],
+          "metrics": {
+            "recall@5": 0.6667,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6714
+          }
+        },
+        {
+          "id": "Q017",
+          "question": "AirComfort 和 Pro X3 加一个加湿器相比，哪个方案更好？",
+          "relevant_docs": [
+            "10_AirComfort加湿净化系列.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "10_AirComfort加湿净化系列.md",
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "15_企业团购方案.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "retrieved_chunks": [
+            "10_AirComfort加湿净化系列.md#chunk-000",
+            "06_常见问题.md#chunk-013",
+            "00_产品概述.md#chunk-001",
+            "15_企业团购方案.md#chunk-002",
+            "08_Pro_X5旗舰系列.md#chunk-009"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6131
+          }
+        },
+        {
+          "id": "Q018",
+          "question": "我是金卡会员，滤网能打几折？延保多少钱？",
+          "relevant_docs": [
+            "07_会员权益.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "07_会员权益.md",
+            "01_购买与支付.md",
+            "04_售后服务.md",
+            "03_退换货政策.md",
+            "12_APP使用指南.md"
+          ],
+          "retrieved_chunks": [
+            "07_会员权益.md#chunk-003",
+            "01_购买与支付.md#chunk-006",
+            "04_售后服务.md#chunk-006",
+            "03_退换货政策.md#chunk-002",
+            "12_APP使用指南.md#chunk-004"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        {
+          "id": "Q019",
+          "question": "空气净化器的 CADR 是什么意思？我家客厅40平米应该选多大 CADR？",
+          "relevant_docs": [
+            "18_行业知识与选购指南.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "00_产品概述.md",
+            "19_品牌故事与媒体报道.md",
+            "18_行业知识与选购指南.md",
+            "16_技术参数对比表.md",
+            "13_智能家居联动.md"
+          ],
+          "retrieved_chunks": [
+            "00_产品概述.md#chunk-008",
+            "19_品牌故事与媒体报道.md#chunk-002",
+            "18_行业知识与选购指南.md#chunk-008",
+            "16_技术参数对比表.md#chunk-003",
+            "13_智能家居联动.md#chunk-008"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.3333,
+            "ndcg@5": 0.5706
+          }
+        },
+        {
+          "id": "Q020",
+          "question": "清风科技这个品牌靠谱吗？有什么认证和获奖？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "14_安全与合规认证.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "question_type": "summary",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "19_品牌故事与媒体报道.md",
+            "01_购买与支付.md",
+            "07_会员权益.md",
+            "06_常见问题.md",
+            "04_售后服务.md"
+          ],
+          "retrieved_chunks": [
+            "19_品牌故事与媒体报道.md#chunk-000",
+            "01_购买与支付.md#chunk-001",
+            "07_会员权益.md#chunk-009",
+            "06_常见问题.md#chunk-013",
+            "04_售后服务.md#chunk-008"
+          ],
+          "metrics": {
+            "recall@5": 0.3333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.4693
+          }
+        }
+      ]
+    },
+    "dense_bm25_heading_rrf": {
+      "schema_version": "1.0",
+      "strategy": "dense_bm25_heading_rrf",
+      "question_count": 20,
+      "top_k": 5,
+      "summary": {
+        "recall@5": 0.9,
+        "precision@5": 0.34,
+        "hit@5": 1.0,
+        "mrr": 0.7583,
+        "ndcg@5": 0.7448
+      },
+      "failed_recall_cases": [
+        {
+          "id": "Q004",
+          "question": "滤网多久需要更换一次？分别多少钱？",
+          "expected": [
+            "05_产品使用指南.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved": [
+            "06_常见问题.md",
+            "04_售后服务.md",
+            "05_产品使用指南.md",
+            "10_AirComfort加湿净化系列.md",
+            "12_APP使用指南.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q013",
+          "question": "Pro X3 的核心优势有哪些？请综合说明。",
+          "expected": [
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "retrieved": [
+            "00_产品概述.md",
+            "06_常见问题.md",
+            "08_Pro_X5旗舰系列.md",
+            "19_品牌故事与媒体报道.md",
+            "16_技术参数对比表.md"
+          ],
+          "recall": 0.6667
+        },
+        {
+          "id": "Q017",
+          "question": "AirComfort 和 Pro X3 加一个加湿器相比，哪个方案更好？",
+          "expected": [
+            "10_AirComfort加湿净化系列.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "retrieved": [
+            "10_AirComfort加湿净化系列.md",
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "15_企业团购方案.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "recall": 0.5
+        },
+        {
+          "id": "Q020",
+          "question": "清风科技这个品牌靠谱吗？有什么认证和获奖？",
+          "expected": [
+            "00_产品概述.md",
+            "14_安全与合规认证.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "retrieved": [
+            "01_购买与支付.md",
+            "06_常见问题.md",
+            "19_品牌故事与媒体报道.md",
+            "18_行业知识与选购指南.md",
+            "07_会员权益.md"
+          ],
+          "recall": 0.3333
+        }
+      ],
+      "details": [
+        {
+          "id": "Q001",
+          "question": "Pro X3 的适用面积是多少？噪音大吗？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "16_技术参数对比表.md",
+            "00_产品概述.md",
+            "06_常见问题.md",
+            "08_Pro_X5旗舰系列.md",
+            "09_Pro_Mini便携系列.md"
+          ],
+          "retrieved_chunks": [
+            "16_技术参数对比表.md#chunk-003",
+            "00_产品概述.md#chunk-008",
+            "06_常见问题.md#chunk-013",
+            "08_Pro_X5旗舰系列.md#chunk-000",
+            "09_Pro_Mini便携系列.md#chunk-002"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        {
+          "id": "Q002",
+          "question": "怎么退货？需要什么条件？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "15_企业团购方案.md",
+            "10_AirComfort加湿净化系列.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-008",
+            "03_退换货政策.md#chunk-012",
+            "15_企业团购方案.md#chunk-009",
+            "10_AirComfort加湿净化系列.md#chunk-006",
+            "11_滤网与耗材详解.md#chunk-003"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q003",
+          "question": "退货运费由谁承担？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "02_物流与配送.md",
+            "15_企业团购方案.md",
+            "07_会员权益.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-009",
+            "03_退换货政策.md#chunk-004",
+            "02_物流与配送.md#chunk-006",
+            "15_企业团购方案.md#chunk-009",
+            "07_会员权益.md#chunk-007"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q004",
+          "question": "滤网多久需要更换一次？分别多少钱？",
+          "relevant_docs": [
+            "05_产品使用指南.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "04_售后服务.md",
+            "05_产品使用指南.md",
+            "10_AirComfort加湿净化系列.md",
+            "12_APP使用指南.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-002",
+            "04_售后服务.md#chunk-007",
+            "05_产品使用指南.md#chunk-007",
+            "10_AirComfort加湿净化系列.md#chunk-003",
+            "12_APP使用指南.md#chunk-004"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.3333,
+            "ndcg@5": 0.3066
+          }
+        },
+        {
+          "id": "Q005",
+          "question": "WiFi 连不上怎么办？APP显示离线？",
+          "relevant_docs": [
+            "05_产品使用指南.md",
+            "06_常见问题.md",
+            "17_故障排查指南.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "05_产品使用指南.md",
+            "12_APP使用指南.md",
+            "03_退换货政策.md",
+            "17_故障排查指南.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-005",
+            "05_产品使用指南.md#chunk-001",
+            "12_APP使用指南.md#chunk-007",
+            "03_退换货政策.md#chunk-009",
+            "17_故障排查指南.md#chunk-001"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9469
+          }
+        },
+        {
+          "id": "Q006",
+          "question": "Pro X5 Ultra 有哪些 Pro X3 没有的功能？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "08_Pro_X5旗舰系列.md",
+            "12_APP使用指南.md",
+            "00_产品概述.md",
+            "06_常见问题.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "retrieved_chunks": [
+            "08_Pro_X5旗舰系列.md#chunk-005",
+            "12_APP使用指南.md#chunk-002",
+            "00_产品概述.md#chunk-008",
+            "06_常见问题.md#chunk-013",
+            "19_品牌故事与媒体报道.md#chunk-001"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9197
+          }
+        },
+        {
+          "id": "Q007",
+          "question": "空气净化器可以24小时一直开着吗？费电吗？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "10_AirComfort加湿净化系列.md",
+            "12_APP使用指南.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-001",
+            "00_产品概述.md#chunk-007",
+            "18_行业知识与选购指南.md#chunk-000",
+            "10_AirComfort加湿净化系列.md#chunk-000",
+            "12_APP使用指南.md#chunk-003"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9197
+          }
+        },
+        {
+          "id": "Q008",
+          "question": "退款到账需要多长时间？",
+          "relevant_docs": [
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "04_售后服务.md",
+            "01_购买与支付.md",
+            "02_物流与配送.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-010",
+            "03_退换货政策.md#chunk-008",
+            "04_售后服务.md#chunk-005",
+            "01_购买与支付.md#chunk-004",
+            "02_物流与配送.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309
+          }
+        },
+        {
+          "id": "Q009",
+          "question": "Pro X3 和 Pro X3 Max 有什么区别？价格差多少？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "08_Pro_X5旗舰系列.md",
+            "16_技术参数对比表.md",
+            "09_Pro_Mini便携系列.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-013",
+            "00_产品概述.md#chunk-000",
+            "08_Pro_X5旗舰系列.md#chunk-001",
+            "16_技术参数对比表.md#chunk-000",
+            "09_Pro_Mini便携系列.md#chunk-003"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6509
+          }
+        },
+        {
+          "id": "Q010",
+          "question": "家里有宠物，用这个净化器安全吗？需要注意什么？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "14_安全与合规认证.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "05_产品使用指南.md",
+            "13_智能家居联动.md",
+            "14_安全与合规认证.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-004",
+            "00_产品概述.md#chunk-005",
+            "05_产品使用指南.md#chunk-014",
+            "13_智能家居联动.md#chunk-008",
+            "14_安全与合规认证.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.8503
+          }
+        },
+        {
+          "id": "Q011",
+          "question": "商品买完后降价了怎么办？",
+          "relevant_docs": [
+            "01_购买与支付.md",
+            "03_退换货政策.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "01_购买与支付.md",
+            "02_物流与配送.md",
+            "07_会员权益.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-011",
+            "03_退换货政策.md#chunk-009",
+            "01_购买与支付.md#chunk-004",
+            "02_物流与配送.md#chunk-006",
+            "07_会员权益.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6934
+          }
+        },
+        {
+          "id": "Q012",
+          "question": "滤网能用第三方的吗？为什么？",
+          "relevant_docs": [
+            "06_常见问题.md",
+            "11_滤网与耗材详解.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "11_滤网与耗材详解.md",
+            "05_产品使用指南.md",
+            "10_AirComfort加湿净化系列.md",
+            "15_企业团购方案.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-003",
+            "11_滤网与耗材详解.md#chunk-003",
+            "05_产品使用指南.md#chunk-010",
+            "10_AirComfort加湿净化系列.md#chunk-005",
+            "15_企业团购方案.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        {
+          "id": "Q013",
+          "question": "Pro X3 的核心优势有哪些？请综合说明。",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "question_type": "summary",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "00_产品概述.md",
+            "06_常见问题.md",
+            "08_Pro_X5旗舰系列.md",
+            "19_品牌故事与媒体报道.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved_chunks": [
+            "00_产品概述.md#chunk-001",
+            "06_常见问题.md#chunk-013",
+            "08_Pro_X5旗舰系列.md#chunk-001",
+            "19_品牌故事与媒体报道.md#chunk-004",
+            "16_技术参数对比表.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 0.6667,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6714
+          }
+        },
+        {
+          "id": "Q014",
+          "question": "新买的净化器第一次使用需要注意什么？",
+          "relevant_docs": [
+            "05_产品使用指南.md"
+          ],
+          "question_type": "procedural",
+          "difficulty": "easy",
+          "retrieved_sources": [
+            "05_产品使用指南.md",
+            "06_常见问题.md",
+            "12_APP使用指南.md",
+            "13_智能家居联动.md",
+            "10_AirComfort加湿净化系列.md"
+          ],
+          "retrieved_chunks": [
+            "05_产品使用指南.md#chunk-006",
+            "06_常见问题.md#chunk-002",
+            "12_APP使用指南.md#chunk-006",
+            "13_智能家居联动.md#chunk-008",
+            "10_AirComfort加湿净化系列.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        {
+          "id": "Q015",
+          "question": "一次性买了5台用于公司，想退货怎么办？",
+          "relevant_docs": [
+            "03_退换货政策.md",
+            "15_企业团购方案.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "06_常见问题.md",
+            "03_退换货政策.md",
+            "15_企业团购方案.md",
+            "02_物流与配送.md",
+            "04_售后服务.md"
+          ],
+          "retrieved_chunks": [
+            "06_常见问题.md#chunk-012",
+            "03_退换货政策.md#chunk-012",
+            "15_企业团购方案.md#chunk-003",
+            "02_物流与配送.md#chunk-006",
+            "04_售后服务.md#chunk-006"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6934
+          }
+        },
+        {
+          "id": "Q016",
+          "question": "Pro Mini 和 Pro X3 有什么区别？适合什么场景？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "09_Pro_Mini便携系列.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "09_Pro_Mini便携系列.md",
+            "06_常见问题.md",
+            "08_Pro_X5旗舰系列.md",
+            "00_产品概述.md",
+            "16_技术参数对比表.md"
+          ],
+          "retrieved_chunks": [
+            "09_Pro_Mini便携系列.md#chunk-002",
+            "06_常见问题.md#chunk-013",
+            "08_Pro_X5旗舰系列.md#chunk-002",
+            "00_产品概述.md#chunk-008",
+            "16_技术参数对比表.md#chunk-000"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.8529
+          }
+        },
+        {
+          "id": "Q017",
+          "question": "AirComfort 和 Pro X3 加一个加湿器相比，哪个方案更好？",
+          "relevant_docs": [
+            "10_AirComfort加湿净化系列.md",
+            "18_行业知识与选购指南.md"
+          ],
+          "question_type": "comparison",
+          "difficulty": "hard",
+          "retrieved_sources": [
+            "10_AirComfort加湿净化系列.md",
+            "06_常见问题.md",
+            "00_产品概述.md",
+            "15_企业团购方案.md",
+            "08_Pro_X5旗舰系列.md"
+          ],
+          "retrieved_chunks": [
+            "10_AirComfort加湿净化系列.md#chunk-000",
+            "06_常见问题.md#chunk-013",
+            "00_产品概述.md#chunk-001",
+            "15_企业团购方案.md#chunk-002",
+            "08_Pro_X5旗舰系列.md#chunk-009"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6131
+          }
+        },
+        {
+          "id": "Q018",
+          "question": "我是金卡会员，滤网能打几折？延保多少钱？",
+          "relevant_docs": [
+            "07_会员权益.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "07_会员权益.md",
+            "04_售后服务.md",
+            "06_常见问题.md",
+            "01_购买与支付.md",
+            "03_退换货政策.md"
+          ],
+          "retrieved_chunks": [
+            "07_会员权益.md#chunk-003",
+            "04_售后服务.md#chunk-006",
+            "06_常见问题.md#chunk-003",
+            "01_购买与支付.md#chunk-006",
+            "03_退换货政策.md#chunk-002"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        {
+          "id": "Q019",
+          "question": "空气净化器的 CADR 是什么意思？我家客厅40平米应该选多大 CADR？",
+          "relevant_docs": [
+            "18_行业知识与选购指南.md",
+            "16_技术参数对比表.md"
+          ],
+          "question_type": "factoid",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "00_产品概述.md",
+            "18_行业知识与选购指南.md",
+            "19_品牌故事与媒体报道.md",
+            "16_技术参数对比表.md",
+            "06_常见问题.md"
+          ],
+          "retrieved_chunks": [
+            "00_产品概述.md#chunk-008",
+            "18_行业知识与选购指南.md#chunk-001",
+            "19_品牌故事与媒体报道.md#chunk-002",
+            "16_技术参数对比表.md#chunk-003",
+            "06_常见问题.md#chunk-001"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6509
+          }
+        },
+        {
+          "id": "Q020",
+          "question": "清风科技这个品牌靠谱吗？有什么认证和获奖？",
+          "relevant_docs": [
+            "00_产品概述.md",
+            "14_安全与合规认证.md",
+            "19_品牌故事与媒体报道.md"
+          ],
+          "question_type": "summary",
+          "difficulty": "medium",
+          "retrieved_sources": [
+            "01_购买与支付.md",
+            "06_常见问题.md",
+            "19_品牌故事与媒体报道.md",
+            "18_行业知识与选购指南.md",
+            "07_会员权益.md"
+          ],
+          "retrieved_chunks": [
+            "01_购买与支付.md#chunk-001",
+            "06_常见问题.md#chunk-013",
+            "19_品牌故事与媒体报道.md#chunk-000",
+            "18_行业知识与选购指南.md#chunk-003",
+            "07_会员权益.md#chunk-009"
+          ],
+          "metrics": {
+            "recall@5": 0.3333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "mrr": 0.3333,
+            "ndcg@5": 0.2346
+          }
+        }
+      ]
+    }
+  }
+}

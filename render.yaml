@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: serviceguard-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: uvicorn serviceguard.api.app:app --app-dir src --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: SERVICEGUARD_ENV
+        value: production
+      - key: SERVICEGUARD_DATABASE_URL
+        value: sqlite:///./data/serviceguard.db
+      - key: SERVICEGUARD_LLM_ENABLED
+        value: "true"
+      - key: SERVICEGUARD_AGENT_MODE
+        value: smart_hybrid
+      - key: SERVICEGUARD_SESSION_SECRET
+        generateValue: true
+      - key: SERVICEGUARD_DEMO_ACCESS_CODE
+        sync: false
+      - key: SERVICEGUARD_REVIEWER_ACCESS_CODE
+        sync: false
+      - key: SERVICEGUARD_SESSION_MAX_AGE_SECONDS
+        value: "3600"
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DEEPSEEK_BASE_URL
+        value: https://api.deepseek.com
+      - key: DEEPSEEK_MODEL
+        value: deepseek-v4-pro
+      - key: SERVICEGUARD_MAX_TOOL_CALLS
+        value: "8"
+      - key: SERVICEGUARD_MAX_AGENT_STEPS
+        value: "12"
+      - key: SERVICEGUARD_MAX_COST_RMB
+        value: "0.20"

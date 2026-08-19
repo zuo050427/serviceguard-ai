@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "description": "RAG 评估测试集 — v2.2 适配 20 篇产品文档知识库",
+    "version": "2.2",
+    "total_questions": 20,
+    "knowledge_base_docs": [
+      "00_产品概述.md",
+      "01_购买与支付.md",
+      "02_物流与配送.md",
+      "03_退换货政策.md",
+      "04_售后服务.md",
+      "05_产品使用指南.md",
+      "06_常见问题.md",
+      "07_会员权益.md",
+      "08_Pro_X5旗舰系列.md",
+      "09_Pro_Mini便携系列.md",
+      "10_AirComfort加湿净化系列.md",
+      "11_滤网与耗材详解.md",
+      "12_APP使用指南.md",
+      "13_智能家居联动.md",
+      "14_安全与合规认证.md",
+      "15_企业团购方案.md",
+      "16_技术参数对比表.md",
+      "17_故障排查指南.md",
+      "18_行业知识与选购指南.md",
+      "19_品牌故事与媒体报道.md"
+    ]
+  },
+  "questions": [
+    {
+      "id": "Q001",
+      "question": "Pro X3 的适用面积是多少？噪音大吗？",
+      "type": "factoid",
+      "relevant_docs": ["00_产品概述.md", "16_技术参数对比表.md"],
+      "expected_keywords": ["30", "60", "平方米", "25dB", "58dB"],
+      "expected_key_info": "Pro X3适用30-60㎡，噪音25-58dB，睡眠模式仅25dB",
+      "difficulty": "easy"
+    },
+    {
+      "id": "Q002",
+      "question": "怎么退货？需要什么条件？",
+      "type": "procedural",
+      "relevant_docs": ["03_退换货政策.md"],
+      "expected_keywords": ["7天", "无理由", "包装完整", "未使用", "我的订单"],
+      "expected_key_info": "7天无理由退货，需商品未使用、包装完整、配件齐全，登录→我的订单→申请退货",
+      "difficulty": "easy"
+    },
+    {
+      "id": "Q003",
+      "question": "退货运费由谁承担？",
+      "type": "factoid",
+      "relevant_docs": ["03_退换货政策.md"],
+      "expected_keywords": ["买家", "承担", "到付拒收"],
+      "expected_key_info": "7天无理由退货运费由买家承担，到付拒收；质量问题退货卖家承担运费",
+      "difficulty": "easy"
+    },
+    {
+      "id": "Q004",
+      "question": "滤网多久需要更换一次？分别多少钱？",
+      "type": "factoid",
+      "relevant_docs": ["05_产品使用指南.md", "11_滤网与耗材详解.md"],
+      "expected_keywords": ["6", "12", "3", "H13", "HEPA", "活性炭", "299"],
+      "expected_key_info": "H13 HEPA滤网6-12个月更换，活性炭滤网3-6个月更换，Pro X3套装299元",
+      "difficulty": "medium"
+    },
+    {
+      "id": "Q005",
+      "question": "WiFi 连不上怎么办？APP显示离线？",
+      "type": "procedural",
+      "relevant_docs": ["05_产品使用指南.md", "06_常见问题.md", "17_故障排查指南.md"],
+      "expected_keywords": ["2.4G", "5G", "长按电源键", "3秒", "嘀", "配网"],
+      "expected_key_info": "确保路由器为2.4G频段（不支持5G），长按电源键3秒重置WiFi重新配网",
+      "difficulty": "medium"
+    },
+    {
+      "id": "Q006",
+      "question": "Pro X5 Ultra 有哪些 Pro X3 没有的功能？",
+      "type": "comparison",
+      "relevant_docs": ["00_产品概述.md", "08_Pro_X5旗舰系列.md"],
+      "expected_keywords": ["甲醛传感器", "UVC", "紫外线", "负离子", "1200", "CADR", "双层滤网"],
+      "expected_key_info": "独立甲醛传感器、UVC紫外线杀菌、负离子、双层H13 HEPA滤网、自动升降出风口",
+      "difficulty": "medium"
+    },
+    {
+      "id": "Q007",
+      "question": "空气净化器可以24小时一直开着吗？费电吗？",
+      "type": "factoid",
+      "relevant_docs": ["06_常见问题.md", "18_行业知识与选购指南.md"],
+      "expected_keywords": ["可以", "24小时", "0.3", "0.5", "度", "省电"],
+      "expected_key_info": "可以24小时连续运行，自动模式下日均耗电约0.3-0.5度，月电费约5-10元",
+      "difficulty": "easy"
+    },
+    {
+      "id": "Q008",
+      "question": "退款到账需要多长时间？",
+      "type": "factoid",
+      "relevant_docs": ["03_退换货政策.md"],
+      "expected_keywords": ["3", "5", "工作日", "原路退回", "签收验收"],
+      "expected_key_info": "仓库签收验收后3-5个工作日原路退回",
+      "difficulty": "easy"
+    },
+    {
+      "id": "Q009",
+      "question": "Pro X3 和 Pro X3 Max 有什么区别？价格差多少？",
+      "type": "comparison",
+      "relevant_docs": ["00_产品概述.md", "16_技术参数对比表.md"],
+      "expected_keywords": ["Max", "适用面积", "60", "90", "CADR", "700", "500", "3299", "4999"],
+      "expected_key_info": "Max适用60-90㎡/CADR 700/¥4,999，标准版30-60㎡/CADR 500/¥3,299",
+      "difficulty": "medium"
+    },
+    {
+      "id": "Q010",
+      "question": "家里有宠物，用这个净化器安全吗？需要注意什么？",
+      "type": "factoid",
+      "relevant_docs": ["06_常见问题.md", "14_安全与合规认证.md"],
+      "expected_keywords": ["安全", "童锁", "防夹手", "倾倒断电", "毛发", "初效滤网"],
+      "expected_key_info": "安全，有童锁、防夹手设计、倾倒自动断电；需定期清洁初效滤网上的宠物毛发",
+      "difficulty": "medium"
+    },
+    {
+      "id": "Q011",
+      "question": "商品买完后降价了怎么办？",
+      "type": "factoid",
+      "relevant_docs": ["01_购买与支付.md", "03_退换货政策.md"],
+      "expected_keywords": ["30天", "价格保护", "差价", "降价"],
+      "expected_key_info": "下单后30天内商品降价可申请退差价，秒杀/闪购/直播间价不参与",
+      "difficulty": "medium"
+    },
+    {
+      "id": "Q012",
+      "question": "滤网能用第三方的吗？为什么？",
+      "type": "factoid",
+      "relevant_docs": ["06_常见问题.md", "11_滤网与耗材详解.md"],
+      "expected_keywords": ["原厂", "第三方", "质保", "不匹配", "损坏", "299"],
+      "expected_key_info": "强烈建议使用原厂滤网，第三方可能导致尺寸不匹配、过滤效率不达标甚至损坏机器，且失去质保",
+      "difficulty": "easy"
+    },
+    {
+      "id": "Q013",
+      "question": "Pro X3 的核心优势有哪些？请综合说明。",
+      "type": "summary",
+      "relevant_docs": ["00_产品概述.md", "18_行业知识与选购指南.md", "19_品牌故事与媒体报道.md"],
+      "expected_keywords": ["CADR", "500", "滤网成本", "299", "噪音", "25dB", "H13", "质保", "5年"],
+      "expected_key_info": "CADR 500、H13 HEPA、噪音25dB、滤网套餐299元/年、电机5年质保、消费者报告年度推荐",
+      "difficulty": "hard"
+    },
+    {
+      "id": "Q014",
+      "question": "新买的净化器第一次使用需要注意什么？",
+      "type": "procedural",
+      "relevant_docs": ["05_产品使用指南.md"],
+      "expected_keywords": ["滤网保护膜", "拆除", "30cm", "距墙", "后盖", "自检", "配网"],
+      "expected_key_info": "拆除滤网保护膜（最重要！）、距墙至少30cm、首次通电系统自检约30秒、APP配网需2.4G WiFi",
+      "difficulty": "easy"
+    },
+    {
+      "id": "Q015",
+      "question": "一次性买了5台用于公司，想退货怎么办？",
+      "type": "factoid",
+      "relevant_docs": ["03_退换货政策.md", "15_企业团购方案.md"],
+      "expected_keywords": ["企业团购", "企业客服专员", "30天", "对公"],
+      "expected_key_info": "企业团购订单退换货需联系企业客服专员，享有30天退货窗口，不走个人在线退货流程",
+      "difficulty": "hard"
+    },
+    {
+      "id": "Q016",
+      "question": "Pro Mini 和 Pro X3 有什么区别？适合什么场景？",
+      "type": "comparison",
+      "relevant_docs": ["00_产品概述.md", "09_Pro_Mini便携系列.md", "16_技术参数对比表.md"],
+      "expected_keywords": ["USB", "便携", "150", "CADR", "20", "桌面", "车载", "899"],
+      "expected_key_info": "Mini USB供电/便携/150 CADR/10-20㎡/¥899，X3 220V/固定/500 CADR/30-60㎡/¥3,299，定位完全不同",
+      "difficulty": "hard"
+    },
+    {
+      "id": "Q017",
+      "question": "AirComfort 和 Pro X3 加一个加湿器相比，哪个方案更好？",
+      "type": "comparison",
+      "relevant_docs": ["10_AirComfort加湿净化系列.md", "18_行业知识与选购指南.md"],
+      "expected_keywords": ["无雾", "蒸发", "UV杀菌", "一体", "水箱", "占地", "插座"],
+      "expected_key_info": "AirComfort净化+无雾加湿一体机，比分开买省空间省插座，且无雾蒸发式加湿不产生白粉",
+      "difficulty": "hard"
+    },
+    {
+      "id": "Q018",
+      "question": "我是金卡会员，滤网能打几折？延保多少钱？",
+      "type": "factoid",
+      "relevant_docs": ["07_会员权益.md"],
+      "expected_keywords": ["金卡", "9折", "8折", "314", "449"],
+      "expected_key_info": "金卡会员滤网9折、延保8折，延保+2年314元/+3年449元",
+      "difficulty": "medium"
+    },
+    {
+      "id": "Q019",
+      "question": "空气净化器的 CADR 是什么意思？我家客厅40平米应该选多大 CADR？",
+      "type": "factoid",
+      "relevant_docs": ["18_行业知识与选购指南.md", "16_技术参数对比表.md"],
+      "expected_keywords": ["洁净空气输出比率", "m³/h", "适用面积", "0.1", "500"],
+      "expected_key_info": "CADR即洁净空气输出比率，适用面积≈CADR×0.1，40㎡建议选CADR≥500（Pro X3）",
+      "difficulty": "medium"
+    },
+    {
+      "id": "Q020",
+      "question": "清风科技这个品牌靠谱吗？有什么认证和获奖？",
+      "type": "summary",
+      "relevant_docs": ["00_产品概述.md", "14_安全与合规认证.md", "19_品牌故事与媒体报道.md"],
+      "expected_keywords": ["专精特新", "iF设计奖", "红点", "CCC", "TÜV", "消费者报告", "150万"],
+      "expected_key_info": "国家级专精特新企业、iF/红点设计奖、CCC认证、TÜV低噪音认证、《消费者报告》年度推荐、累计销量超150万台",
+      "difficulty": "medium"
+    }
+  ]
+}

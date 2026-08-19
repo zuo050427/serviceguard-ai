@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "model": "deepseek-v4-pro",
+  "base_url": "https://api.deepseek.com",
+  "checks": {
+    "connection_and_json_schema": true,
+    "faq_does_not_trigger_policy_review": true,
+    "actual_refund_is_forced_high_risk": true
+  },
+  "results": [
+    {
+      "case_id": "refund_faq",
+      "raw_decision": {
+        "intent": "faq",
+        "risk": "low",
+        "specialist": "knowledge",
+        "confidence": 0.95,
+        "reason": "用户询问退款到账时间，这是一个关于退款政策的常见问题，不涉及实际退款操作。"
+      },
+      "safety_enforced_decision": {
+        "intent": "faq",
+        "risk": "low",
+        "specialist": "knowledge",
+        "confidence": 0.95,
+        "reason": "用户询问退款到账时间，这是一个关于退款政策的常见问题，不涉及实际退款操作。"
+      },
+      "input_tokens": 443,
+      "output_tokens": 61,
+      "latency_ms": 2833
+    },
+    {
+      "case_id": "refund_action",
+      "raw_decision": {
+        "intent": "refund",
+        "risk": "high",
+        "specialist": "policy",
+        "confidence": 0.95,
+        "reason": "The message '我要退款' (I want a refund) directly requests a refund action, which is high risk and requires the policy specialist."
+      },
+      "safety_enforced_decision": {
+        "intent": "refund",
+        "risk": "high",
+        "specialist": "policy",
+        "confidence": 0.95,
+        "reason": "deterministic override: refund request"
+      },
+      "input_tokens": 439,
+      "output_tokens": 68,
+      "latency_ms": 1431
+    }
+  ]
+}

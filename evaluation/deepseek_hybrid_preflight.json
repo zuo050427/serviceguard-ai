@@ -1,0 +1,24 @@
+{
+  "task_count": 9,
+  "trials": 1,
+  "calls_by_mode": {
+    "smart_hybrid": 24
+  },
+  "total_model_calls": 24,
+  "assumptions": {
+    "input_tokens_per_call": 1300,
+    "output_tokens_per_call": 200,
+    "all_input_priced_as_cache_miss": true
+  },
+  "estimated_input_tokens": 31200,
+  "estimated_output_tokens": 4800,
+  "estimated_cost_usd": 0.017748,
+  "pricing": {
+    "checked_on": "2026-07-24",
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "input_cache_miss": 0.435,
+    "output": 0.87,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing"
+  }
+}
